@@ -62,6 +62,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/shifts/generate").hasAnyRole("ADMIN", "HR")
                 .requestMatchers(HttpMethod.PUT, "/api/shifts/**").hasAnyRole("ADMIN", "HR")
                 .requestMatchers(HttpMethod.GET, "/api/shifts/roster").hasAnyRole("ADMIN", "HR", "MANAGER")
+                .requestMatchers("/api/users/**").hasAnyRole("ADMIN", "HR")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter())));
         return http.build();

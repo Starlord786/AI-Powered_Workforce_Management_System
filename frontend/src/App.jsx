@@ -1,3 +1,4 @@
+import Accounts from './pages/Accounts';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './AuthContext';
 import Layout from './components/Layout';
@@ -26,6 +27,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="payroll" element={<Payroll />} />
           <Route path="shifts" element={<Shifts />} />
+          <Route path="accounts" element={<Accounts />} />
           <Route path="employees" element={<Employees />} />
           <Route path="attendance" element={<Attendance />} />
           <Route path="leave" element={<Leave />} />

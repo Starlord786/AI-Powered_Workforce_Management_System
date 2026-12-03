@@ -31,7 +31,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest req) {
-        AppUser user = users.findByEmail(req.email()).orElse(null);
+        AppUser user = users.findByEmail(req.email() == null ? "" : req.email().trim().toLowerCase()).orElse(null);
         if (user == null || !user.isActive()
                 || !encoder.matches(req.password(), user.getPasswordHash())) {
             return ResponseEntity.status(401).body(Map.of("error", "Invalid email or password"));

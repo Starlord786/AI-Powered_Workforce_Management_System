@@ -24,6 +24,7 @@ export default function Layout() {
         <NavLink to="/shifts">Shifts</NavLink>
           <NavLink to="/chat">Assistant</NavLink>
           {['ADMIN', 'HR'].includes(user.role) && <NavLink to="/attrition">Attrition</NavLink>}
+        {["ADMIN", "HR"].includes(user.role) && <NavLink to="/accounts">Accounts</NavLink>}
         </nav>
         <div className="userbox">
           <div>{user.email}</div>
