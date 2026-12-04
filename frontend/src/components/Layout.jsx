@@ -1,3 +1,4 @@
+import logo from '../assets/logo.png';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 
@@ -13,7 +14,7 @@ export default function Layout() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>Workforce</h2>
+        <div className="brand"><img src={logo} alt="" /><h2>Workforce</h2></div>
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/employees">Employees</NavLink>

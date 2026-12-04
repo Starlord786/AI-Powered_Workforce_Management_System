@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import api from '../api';
+import logo from '../assets/logo.png';
 import './chat.css';
 
 const SUGGESTIONS = [
@@ -54,25 +55,36 @@ export default function Chat() {
   }
 
   return (
-    <div>
-      <h1>HR assistant</h1>
-      <p className="muted">Answers come from your own HR data and company policies. It can make mistakes, so check important things with HR.</p>
-
-      <div className="chat-box">
-        {messages.map((m, i) => (
-          <div key={i} className={`bubble ${m.error ? 'err' : m.role === 'user' ? 'user' : 'bot'}`}>
-            {m.content}
-            {m.seconds && <small>answered in {m.seconds}s</small>}
-          </div>
-        ))}
-        {busy && <div className="bubble bot">Thinking... {waited}s</div>}
-        <div ref={endRef} />
+    <div className="chat-page">
+      <div className="chat-head">
+        <h1>HR assistant</h1>
+        <p className="muted">Answers come from your own HR data and company policies. It can make mistakes, so check important things with HR.</p>
       </div>
 
-      <div className="suggestions">
-        {SUGGESTIONS.map((s) => (
-          <button key={s} onClick={() => send(s)} disabled={busy}>{s}</button>
-        ))}
+      <div className="chat-box">
+        {messages.length === 1 && !busy ? (
+          <div className="chat-empty">
+            <img className="chat-empty-logo" src={logo} alt="" />
+            <h2>How can I help you today?</h2>
+            <p className="muted">{messages[0].content}</p>
+            <div className="suggest-grid">
+              {SUGGESTIONS.map((s) => (
+                <button key={s} className="suggest-card" onClick={() => send(s)} disabled={busy}>{s}</button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <>
+            {messages.map((m, i) => (
+              <div key={i} className={`bubble ${m.error ? 'err' : m.role === 'user' ? 'user' : 'bot'}`}>
+                {m.content}
+                {m.seconds && <small>answered in {m.seconds}s</small>}
+              </div>
+            ))}
+            {busy && <div className="bubble bot">Thinking... {waited}s</div>}
+          </>
+        )}
+        <div ref={endRef} />
       </div>
 
       <div className="chat-input">

@@ -1,8 +1,6 @@
 .cam { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.cam video { width: 100%; max-width: 480px; border-radius: 10px; background: #111827; transform: scaleX(-1); }
-.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 50; }
-.modal { background: #fff; padding: 22px; border-radius: 12px; width: 540px; max-width: 95vw; }
-.modal h3 { margin-top: 0; }
+.cam video { width: 100%; max-width: 480px; border-radius: 16px; background: #0f1a26; border: 1px solid var(--line); transform: scaleX(-1); }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20, 50, 80, .30); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { background: rgba(252, 254, 255, .97); border: 1px solid var(--line); border-radius: 22px; padding: 26px; width: 540px; max-width: 95vw; box-shadow: 0 40px 100px -30px rgba(30, 80, 130, .35); }
+.modal h3 { margin-top: 0; font-size: 20px; }
 .modal-actions { display: flex; gap: 10px; align-items: center; }
-button.secondary { background: #6b7280; }
-button.secondary:hover { background: #4b5563; }

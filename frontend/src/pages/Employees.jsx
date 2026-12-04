@@ -115,13 +115,15 @@ export default function Employees() {
               <td>{e.status}</td>
               {canEdit && (
                 <td>
-                  {faces[e.id] ? `${faces[e.id]} photos` : 'Not registered'}{' '}
-                  <button onClick={() => setRegistering(e)} style={{ padding: '4px 10px', fontSize: 12 }}>
-                    {faces[e.id] ? 'Add photos' : 'Register face'}
-                  </button>
+                  <div className="face-cell">
+                    <span>{faces[e.id] ? `${faces[e.id]} photos` : 'Not registered'}</span>
+                    <button onClick={() => setRegistering(e)}>
+                      {faces[e.id] ? 'Add photos' : 'Register face'}
+                    </button>
+                  </div>
                 </td>
               )}
-              {canEdit && <td><button className="danger" onClick={() => remove(e.id)}>Delete</button></td>}
+              {canEdit && <td className="cell-actions"><button className="danger" onClick={() => remove(e.id)}>Delete</button></td>}
             </tr>
           ))}
         </tbody>

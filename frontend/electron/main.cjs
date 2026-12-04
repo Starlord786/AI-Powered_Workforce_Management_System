@@ -3,6 +3,7 @@ const path = require('path');
 
 function createWindow() {
   const win = new BrowserWindow({
+    icon: path.join(__dirname, 'icon.png'),
     width: 1280,
     height: 800,
     title: 'AI Workforce Management',

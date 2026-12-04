@@ -30,3 +30,4 @@ ai-service/data/*.csv
 
 # Allow safe environment templates
 !.env.example
+*.zip

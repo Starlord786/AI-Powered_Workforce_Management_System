@@ -113,7 +113,7 @@ export default function Accounts() {
                 <td>{a.email}</td>
                 <td>{a.employeeName || '-'}</td>
                 <td>{a.role}</td>
-                <td>{!locked && <button onClick={() => reset(a)}>Reset password</button>}</td>
+                <td className="cell-actions">{!locked && <button onClick={() => reset(a)}>Reset password</button>}</td>
               </tr>
             );
           })}

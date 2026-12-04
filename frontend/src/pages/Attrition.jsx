@@ -159,7 +159,7 @@ export default function Attrition() {
                       : r.factors.map((f) => <span className="chip" key={f}>{f}</span>)}
                   </td>
                   <td>{r.action}</td>
-                  <td><button style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => openEdit(r)}>Edit data</button></td>
+                  <td className="cell-actions"><button onClick={() => openEdit(r)}>Edit data</button></td>
                 </tr>
               ))}
             </tbody>
