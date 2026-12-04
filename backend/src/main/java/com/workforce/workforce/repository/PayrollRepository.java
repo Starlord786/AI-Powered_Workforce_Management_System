@@ -10,4 +10,6 @@ public interface PayrollRepository extends JpaRepository<Payroll, Long> {
     Optional<Payroll> findByEmployeeIdAndMonthAndYear(Long employeeId, int month, int year);
     List<Payroll> findByYearAndMonthOrderByEmployeeFirstNameAsc(int year, int month);
     List<Payroll> findByEmployeeIdOrderByYearDescMonthDesc(Long employeeId);
+
+    void deleteByEmployeeId(Long employeeId);
 }

@@ -18,4 +18,6 @@ public interface ShiftAssignmentRepository extends JpaRepository<ShiftAssignment
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("delete from ShiftAssignment a where a.workDate between :startDate and :endDate")
     void deleteInRange(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+
+    void deleteByEmployeeId(Long employeeId);
 }

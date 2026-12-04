@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface EmployeeMetricsRepository extends JpaRepository<EmployeeMetrics, Long> {
     Optional<EmployeeMetrics> findByEmployeeId(Long employeeId);
+
+    void deleteByEmployeeId(Long employeeId);
 }

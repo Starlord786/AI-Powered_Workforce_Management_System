@@ -17,8 +17,8 @@
   --green: #22a06b;
   --radius: 16px;
   --shadow: 0 18px 40px -28px rgba(40, 100, 160, .22);
-  --font-body: 'Figtree Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+  --font-body: 'Google Sans Flex Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -91,10 +91,10 @@ input[type="checkbox"] { width: auto; accent-color: var(--accent); }
 .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; }
 .brand img { width: 40px; height: 40px; border-radius: 11px; }
 .brand h2 { margin: 0; font-size: 21px; }
-.sidebar nav { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
-.sidebar nav a { color: var(--muted); text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 500; transition: background .15s, color .15s; }
-.sidebar nav a:hover { color: var(--text); background: rgba(63, 152, 228, .14); }
-.sidebar nav a.active { color: var(--text); font-weight: 600; background: linear-gradient(90deg, rgba(63, 152, 228, .24), rgba(140, 198, 244, .08)); box-shadow: inset 3px 0 0 var(--accent); }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-x: hidden; overflow-y: auto; }
+.sidebar nav a { display: block; color: var(--muted); text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 500; transition: background .15s, color .15s; }
+.sidebar nav a:hover { color: var(--text); background: rgba(63, 152, 228, .08); }
+.sidebar nav a.active { color: var(--accent-deep); font-weight: 600; background: rgba(63, 152, 228, .14); }
 .userbox { margin-top: 12px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); font-size: 13px; display: flex; flex-direction: column; gap: 4px; word-break: break-all; }
 .userbox small { color: var(--accent-deep); font-weight: 600; }
 .userbox button { margin-top: 8px; background: linear-gradient(135deg, #f0646a, #d63a41); color: #fff; border: 0; box-shadow: 0 6px 18px -8px rgba(214, 58, 65, .6); }

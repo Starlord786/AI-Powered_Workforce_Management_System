@@ -22,10 +22,10 @@ export default function Layout() {
           <NavLink to="/leave">Leave</NavLink>
           <NavLink to="/tasks">Tasks</NavLink>
           <NavLink to="/payroll">Payroll</NavLink>
-        <NavLink to="/shifts">Shifts</NavLink>
+          <NavLink to="/shifts">Shifts</NavLink>
           <NavLink to="/chat">Assistant</NavLink>
           {['ADMIN', 'HR'].includes(user.role) && <NavLink to="/attrition">Attrition</NavLink>}
-        {["ADMIN", "HR"].includes(user.role) && <NavLink to="/accounts">Accounts</NavLink>}
+          {['ADMIN', 'HR'].includes(user.role) && <NavLink to="/accounts">Accounts</NavLink>}
         </nav>
         <div className="userbox">
           <div>{user.email}</div>

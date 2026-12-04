@@ -12,4 +12,6 @@ public interface FaceDataRepository extends JpaRepository<FaceData, Long> {
 
     @Query("select f.employee.id, count(f) from FaceData f group by f.employee.id")
     List<Object[]> countPerEmployee();
+
+    void deleteByEmployeeId(Long employeeId);
 }

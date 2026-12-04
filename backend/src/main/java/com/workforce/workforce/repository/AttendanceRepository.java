@@ -12,4 +12,6 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     List<Attendance> findByEmployeeIdOrderByWorkDateDesc(Long employeeId);
     List<Attendance> findAllByOrderByWorkDateDescCheckInDesc();
     List<Attendance> findByEmployeeIdAndWorkDateBetween(Long employeeId, LocalDate from, LocalDate to);
+
+    void deleteByEmployeeId(Long employeeId);
 }

@@ -65,9 +65,15 @@ export default function Employees() {
   }
 
   async function remove(id) {
-    if (!window.confirm('Delete this employee?')) return;
-    await api.delete(`/api/employees/${id}`);
-    load();
+    if (!window.confirm('Delete this employee? Their attendance, leave, payroll, tasks, shifts and face data will be deleted too.')) return;
+    setError('');
+    try {
+      await api.delete(`/api/employees/${id}`);
+      load();
+      loadFaces();
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not delete this employee.');
+    }
   }
 
   if (denied) return <div><h1>Employees</h1><p className="muted">You do not have access to this page.</p></div>;

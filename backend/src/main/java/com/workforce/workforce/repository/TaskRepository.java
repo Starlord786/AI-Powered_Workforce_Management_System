@@ -8,4 +8,6 @@ import java.util.List;
 public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByAssignedToIdOrderByDueDateAsc(Long employeeId);
     List<Task> findAllByOrderByCreatedAtDesc();
+
+    void deleteByAssignedToId(Long employeeId);
 }
